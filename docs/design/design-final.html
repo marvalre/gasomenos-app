@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas o Menos | Totem</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system, "SF Pro Display", Inter, system-ui, sans-serif}
+a{color:var(--ink);text-decoration:none}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+svg{width:21px;height:21px;flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand{line-height:1.1;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+h1{font-size:clamp(40px,5.5vw,70px);text-wrap:balance}
+h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px}
+h3{font-size:21px;margin:14px 0 7px}
+em,.benefits svg,.links svg,header svg,td svg,.label i,.compare span{color:var(--green);font-style:normal}
+small,.crumb,.crumb a,.intro p:first-of-type,.note{color:var(--sub)}
+.wrap{width:min(1100px,90%);margin:auto}
+header,.brand,.download,.links a,.cta,.crumb,.label{display:flex;align-items:center}
+header,.links a,.cta,.label{justify-content:space-between}
+header{height:76px}
+.brand{font-weight:750;font-size:21px;gap:8px}
+.brand img{width:37px;border-radius:24%}
+header>a:last-child{font-size:14px;font-weight:650}
+header svg{width:16px}
+.hero,.intro{display:grid;align-items:center;gap:36px;padding:42px 0}
+.copy p{font-size:18px;max-width:440px;margin:20px 0 26px}
+.download{background:var(--ink);color:var(--bg);width:max-content;gap:9px;border-radius:12px;padding:10px 19px;font-size:12px;line-height:1.06;text-align:left;letter-spacing:0}
+.download svg{width:29px;height:32px}
+.download strong{display:block;font-size:23px;letter-spacing:-.035em}
+.download:hover{text-decoration:none;opacity:.85}
+.benefits,.links,.cards{display:grid;gap:12px}
+.benefits>div{padding:22px}
+.benefits svg{width:28px;height:28px}
+.block,.cta{margin-block:56px}
+.links{grid-template-columns:repeat(2,1fr);gap:9px}
+.links a{font-weight:600;font-size:14px;letter-spacing:-.02em;padding:14px 9px;gap:3px}
+.links svg{width:17px}
+.label{background:var(--bg);padding:16px 5%;font-weight:700;font-size:14px;border-block:1px solid var(--line)}
+.crumb{gap:10px;font-size:14px;padding-top:22px}
+.crumb b{color:var(--ink)}
+.intro h1{font-size:clamp(37px,5vw,64px)}
+.intro p{margin-top:17px;font-size:14px}
+.compare{display:block;margin-top:16px;font-weight:650}
+.compare svg{margin-right:5px}
+.tablebox{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(12px,3.4vw,16px);font-variant-numeric:tabular-nums}
+td,th{padding:14px 4px;border-bottom:1px solid var(--line)}
+th{font-weight:500}
+thead{color:var(--sub);font-size:.86em}
+th:first-child{padding-left:9px}
+tr>:last-child{text-align:right;padding-right:9px}
+td{font-weight:700;white-space:nowrap}
+td a{font-size:.91em;display:inline-block;padding-block:6px}
+th span{display:none}
+td svg{width:14px;margin-right:4px}
+tbody tr:first-child{background:var(--tint)}
+.note{margin-top:14px;font-size:14px}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--green);font-size:22px;line-height:1}
+details[open] summary:after{content:'−'}
+details p{padding-bottom:20px;max-width:660px}
+.cta{padding:32px 24px;flex-wrap:wrap;gap:24px;background:var(--tint)}
+.cta h2{margin-bottom:8px}
+.visual{min-width:0}
+ @media(min-width:760px){header{height:90px}
+.brand{font-size:25px}
+.brand img{width:44px}
+header>a:last-child{font-size:16px}
+.hero,.intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5%;padding:66px 0}
+.copy p{font-size:21px}
+.benefits{grid-template-columns:repeat(3,1fr)}
+.benefits>div{padding:30px}
+.links{grid-template-columns:repeat(4,1fr)}
+.links a{padding:18px;font-size:16px}
+.block,.cta{margin-block:80px}
+.cta{padding:46px}
+.label{padding-inline:max(5%,(100% - 1100px)/2)}
+td,th,th:first-child,tr>:last-child{padding:16px 24px}
+th span{display:inline-block;width:48px;color:var(--sub);font-size:14px}
+td svg{display:inline;margin-right:8px;width:17px}
+.intro p{font-size:16px}
+}
+
+:root{--bg:#f6fbf7;--ink:#111;--sub:#6B7280;--green:#16A34A;--red:#DC2626;--line:#D6EBDD;--tint:#e4f6ea}
+header,.benefits,.cta{border-bottom:1px solid var(--line)}
+.brand img{border-radius:50%}
+.cap,.row{font-weight:700}
+.download{background:var(--green);color:white;border-radius:6px}
+.pylon{container-type:inline-size;position:relative;width:min(94%,395px);margin:auto;padding-bottom:48px;isolation:isolate}
+.pylon:before{content:'';position:absolute;bottom:0;left:12%;right:12%;height:55px;z-index:-1;background:linear-gradient(90deg,#13221a,#82958b 3%,#283c31 9%,transparent 9% 91%,#13221a 91%,#82958b 94%,#283c31);border-bottom:3px solid #507461}
+.sign{background:#13241b;border:3px solid #738579;border-radius:13px;box-shadow:0 0 0 5px #03150e,0 20px 80px #16a34a29;overflow:hidden;padding:7px}
+.cap,.row{display:flex;align-items:center;justify-content:space-between;padding:14px 4%;gap:6px}
+.cap{background:#16a34a;color:#001b0c;border-radius:5px 5px 0 0;font-size:19px}
+.cap span{margin-left:auto;font-size:13px}
+.row{background:#030e09;margin-top:6px;color:white;font-size:clamp(16px,5cqi,20px);text-transform:uppercase}
+.row small{display:block;color:var(--sub);font-size:12px;font-weight:500;text-transform:none;margin-top:4px}
+.led{flex:0 1 auto;min-width:0;width:clamp(105px,54%,188px);height:auto;color:#79ff9a;filter:drop-shadow(0 0 5px #24eb6259)}
+.benefits,.links a,.cta{border-top:1px solid var(--line)}
+.benefits>div,.links a{padding-inline:0}
+.links{column-gap:clamp(12px,2vw,24px)}
+.cta{background:transparent;padding-inline:0}
+.tablebox{background:white}
+td:nth-child(2){color:var(--green)}
+.near{color:var(--sub)}
+td .near{background:#F3F4F6;border-radius:1em;padding:2px 5px;margin-inline:-5px}
+.above{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:12px;font-size:12px;color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{background:currentColor;width:8px;height:8px;border-radius:50%}
+.legend .below{color:var(--green)}
+@media(min-width:760px){.row{padding-block:20px}
+.benefits{gap:38px}
+.hero,.intro{padding-block:88px}
+}
+
+@media(max-width:410px){.brand{font-size:17px;gap:4px}
+.brand img{width:30px}
+header>a:last-child{font-size:12px}
+.links a{font-size:13px}
+.row{font-size:16px}
+td,th{padding-inline:2px}
+}
+
+
+body{background:linear-gradient(135deg,#F6FBF7,#fff,#F0F9F3)}
+.hero,.intro{
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse 50% 49% at 28% 50%,#DCFCE799,transparent);
+}
+.pylon::after{
+  content:"";position:absolute;inset:-12% -24%;z-index:-2;
+  background:radial-gradient(ellipse closest-side,#DCFCE7,transparent);
+  pointer-events:none;
+}
+.hero,.intro{overflow:visible}html,body{overflow-x:clip}
+.benefits,.tablebox{box-shadow:0 10px 32px -12px #14532D26,0 3px 9px -4px #14532D0D}
+header,.benefits,.label,.cta{border-color:rgb(22 163 74 / 50%)}
+.intro + section,section + .block{position:relative}
+.intro + section::before,section + .block::before{
+  content:"";position:absolute;inset:-28px 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#16A34A99 50%,transparent);
+}
+.intro + section::before{top:-21px}
+@media(min-width:760px){
+  .intro + section::before,section + .block::before{top:-40px}
+}
+@media(max-width:759px){
+  .hero,.intro{background:radial-gradient(ellipse 68% 29% at 40% 25%,#DCFCE799,transparent)}
+}
+body{background:
+ radial-gradient(900px 600px at 85% 8%, #BBF7D0aa, transparent 65%),
+ radial-gradient(700px 500px at 5% 45%, #D1FAE5cc, transparent 65%),
+ radial-gradient(800px 600px at 90% 85%, #BBF7D088, transparent 65%),
+ linear-gradient(180deg,#EEF8F1,#FFFFFF 40%,#EAF6EE) fixed;}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:radial-gradient(#14532D 1px,transparent 1px);background-size:22px 22px;opacity:.07;
+ -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.sign{box-shadow:0 0 0 5px #03150e,0 30px 90px #16a34a55,0 0 140px #22c55e40}
+.benefits,.tablebox{background:#ffffffcc;box-shadow:0 18px 40px -16px #14532D40,0 4px 12px -6px #14532D1f}
+.hero,.intro{background:none!important}
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+.live,.live:after{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.live{position:relative;margin:0 8px 2px 2px}
+.live:after{content:"";position:absolute;inset:0}
+.label i{display:inline-block}
+.download{position:relative;overflow:hidden}
+.download:hover{opacity:1}
+tbody tr:hover{background:#effbf2}
+tbody tr:first-child:hover{background:#d7f4e1}
+@media(prefers-reduced-motion:no-preference){
+  .pylon:after{animation:glow 6s var(--ease) infinite paused}
+  .pylon:has(.scanning):after{animation-play-state:running}
+  .live:after{animation:ping 2.6s var(--ease) infinite}
+  .sign.scanning{position:relative}
+  .scanning:after{content:'';pointer-events:none;position:absolute;inset:0;opacity:.055;background:linear-gradient(transparent 47%,#afffce 50%,transparent 53%);animation:scan 6s linear infinite}
+  .enter{animation:rise 280ms var(--ease) var(--delay,0ms) backwards}
+  section.enter:before{animation:draw 300ms var(--ease)}
+  a,.benefits>div,a svg,.label i,summary:after{transition:transform 200ms var(--ease)}
+  a,.benefits>div{position:relative}
+  a:before,.benefits>div:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:6px;
+    box-shadow:0 8px 18px -7px #14532d38;opacity:0;transition:opacity 200ms var(--ease)}
+  .download:after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-100%);
+    background:linear-gradient(110deg,transparent 25%,#fff4,transparent 75%)}
+  @media(hover:hover){
+    a:hover,.benefits>div:hover{transform:translateY(-1px)}
+    .links a:hover,.benefits>div:hover{transform:translateY(-2px)}
+    a:hover:before,.benefits>div:hover:before{opacity:1}
+    .links a:hover svg,header a:hover svg,.label a:hover i{transform:translateX(3px)}
+    td a:hover svg{transform:translate(2px,-2px)}
+    .download:hover{transform:translateY(-1px) scale(1.02)}
+    .download:hover:after{animation:shine 300ms var(--ease)}
+  }
+  .download:active{transform:scale(.98)}
+  details[open] summary:after{content:"+";transform:rotate(45deg)}
+  details[open] p{animation:rise 240ms var(--ease)}
+}
+@keyframes glow{0%,100%{opacity:.68}50%{opacity:1}}
+@keyframes ping{from{opacity:.45}65%,to{opacity:0;transform:scale(2.8)}}
+@keyframes scan{0%,83%{transform:translateY(-55%)}100%{transform:translateY(55%)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes shine{to{transform:translateX(100%)}}
+</style></head><body>
+<main><section id="inicio" aria-labelledby="home"><header class="wrap"><a class="brand" href="#inicio"><img src="icon.png" alt="">Gas o Menos</a><a href="#estados">Precios por estado <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a></header>
+<div class="wrap">
+<div class="hero"><div class="copy"><h1 id="home">Compara precios. Paga <em>menos</em>.</h1>
+<p>Encuentra las gasolineras más baratas cerca de ti con datos oficiales de la CRE. Gratis para iPhone.</p><a class="download" href="https://apps.apple.com/mx/app/gas-o-menos-gasolina-barata/id6845567341"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.2.7c.2 2.8-2.2 5.4-4.9 5.2-.3-2.6 2.3-5 4.9-5.2ZM21.6 17c-.6 2.1-3 6.4-5.2 6.3-1.4 0-2.2-.9-4-.9s-2.7 1-4 .9C5 23 1.8 15.7 2.7 11.5c.8-4.2 4.6-6.2 7.7-5.1 2.7 1.1 2.5.4 5-.2 2.2-.5 4.6.3 5.9 2.2-4 2.3-3.4 7.1.3 8.6Z"/></svg>
+<span>Descárgala en la<strong>App Store</strong></span></a></div>
+<div class="visual"><div class="pylon"><div class="sign"><div class="cap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>
+Zapopan, Jal. <span>MXN / L</span></div><div class="row"><div>Regular</div><svg class="led" viewBox="0 0 181 64" role="img" aria-label="$22.19"><text x="0" y="46" font-size="38" fill="currentColor">$</text><g transform="translate(25,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(62,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(107,1)"><path fill="currentColor" opacity="0.075" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(144,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><circle cx="100" cy="59" r="3.4" fill="currentColor"/></svg>
+</div><div class="row"><div>Premium</div><svg class="led" viewBox="0 0 181 64" role="img" aria-label="$27.29"><text x="0" y="46" font-size="38" fill="currentColor">$</text><g transform="translate(25,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(62,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(107,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(144,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><circle cx="100" cy="59" r="3.4" fill="currentColor"/></svg>
+</div><div class="row"><div>Diésel</div><svg class="led" viewBox="0 0 181 64" role="img" aria-label="$26.09"><text x="0" y="46" font-size="38" fill="currentColor">$</text><g transform="translate(25,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(62,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(107,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(144,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><circle cx="100" cy="59" r="3.4" fill="currentColor"/></svg>
+</div></div></div></div></div>
+<div class="benefits"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 9h18M7 14h4M2 22 22 2"/></svg>
+<h3>Sin anuncios</h3><p>Consulta el mapa sin interrupciones.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>
+<h3>Sin cuenta</h3><p>Abre la app y compara al instante.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6Q4 18 12 22q8-4 8.5-11V5zM8 12l3 3 5-6"/></svg>
+<h3>Sin rastreo</h3><p>Tus recorridos son privados.</p></div></div>
+<section class="block" id="estados"><h2>Precios por estado</h2><div class="links"><a href="#zapopan">Jalisco<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Ciudad%20de%20M%C3%A9xico%2C%20M%C3%A9xico">Ciudad de México<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Nuevo%20Le%C3%B3n%2C%20M%C3%A9xico">Nuevo León<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Estado%20de%20M%C3%A9xico%2C%20M%C3%A9xico">Estado de México<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Puebla%2C%20M%C3%A9xico">Puebla<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Guanajuato%2C%20M%C3%A9xico">Guanajuato<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Quer%C3%A9taro%2C%20M%C3%A9xico">Querétaro<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Veracruz%2C%20M%C3%A9xico">Veracruz<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a></div></section>
+</div></section>
+<div class="label"><span>B / Totem</span><a href="#zapopan">02 / Municipio <i>↓</i></a></div>
+<section id="zapopan" aria-labelledby="city"><header class="wrap"><a class="brand" href="#inicio"><img src="icon.png" alt="">Gas o Menos</a><a href="#estados">Precios por estado <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a></header>
+<div class="wrap"><nav class="crumb" aria-label="Ruta de navegación"><a href="#inicio">Inicio</a> &gt; <a href="#estados">Jalisco</a> &gt; <b>Zapopan</b></nav>
+<div class="intro"><div><h1 id="city">Gasolina más barata en <em>Zapopan</em> hoy</h1>
+<p><i class="live" aria-hidden="true"></i>Actualizado: 14 dic 2026</p><p>Precios mínimos y promedios de Zapopan en pesos por litro.</p>
+<strong class="compare">La Regular cuesta <span>$22.19</span> por litro. Es <span>$0.40 más barata</span> que el promedio de Jalisco.</strong></div><div class="pylon"><div class="sign"><div class="cap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>
+Zapopan, Jal. <span>MXN / L</span></div><div class="row"><div>Regular<small>Prom. $23.59</small></div><svg class="led" viewBox="0 0 181 64" role="img" aria-label="$22.19"><text x="0" y="46" font-size="38" fill="currentColor">$</text><g transform="translate(25,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(62,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(107,1)"><path fill="currentColor" opacity="0.075" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(144,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><circle cx="100" cy="59" r="3.4" fill="currentColor"/></svg>
+</div><div class="row"><div>Premium<small>Prom. $28.49</small></div><svg class="led" viewBox="0 0 181 64" role="img" aria-label="$27.29"><text x="0" y="46" font-size="38" fill="currentColor">$</text><g transform="translate(25,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(62,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(107,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(144,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><circle cx="100" cy="59" r="3.4" fill="currentColor"/></svg>
+</div><div class="row"><div>Diésel<small>Prom. $26.72</small></div><svg class="led" viewBox="0 0 181 64" role="img" aria-label="$26.09"><text x="0" y="46" font-size="38" fill="currentColor">$</text><g transform="translate(25,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(62,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(107,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><g transform="translate(144,1)"><path fill="currentColor" opacity="1" transform="translate(3 0) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(32 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 56) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="0.075" transform="translate(6 32) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(6 2) rotate(90)" d="M0 3 3 0H23L26 3 23 6H3Z"/><path fill="currentColor" opacity="1" transform="translate(3 28) rotate(0)" d="M0 3 3 0H23L26 3 23 6H3Z"/></g><circle cx="100" cy="59" r="3.4" fill="currentColor"/></svg>
+</div></div></div></div>
+<section><h2>Las 10 gasolineras más baratas</h2><div class="tablebox"><table aria-label="Precios de gasolina Regular en Zapopan"><thead><tr><th>Gasolinera</th><th>Regular / L</th><th>Ruta</th></tr>
+</thead><tbody><tr><th scope="row"><span>01</span>Servicio Las Águilas</th><td>$22.19</td><td><a aria-label="Cómo llegar a Servicio Las Águilas" href="https://www.google.com/maps/dir/?api=1&amp;destination=Servicio%20Las%20%C3%81guilas%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>02</span>Gasolinera Acueducto</th><td>$22.29</td><td><a aria-label="Cómo llegar a Gasolinera Acueducto" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gasolinera%20Acueducto%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>03</span>Servicio Patria</th><td>$22.35</td><td><a aria-label="Cómo llegar a Servicio Patria" href="https://www.google.com/maps/dir/?api=1&amp;destination=Servicio%20Patria%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>04</span>Gasolinera Vallarta</th><td>$22.39</td><td><a aria-label="Cómo llegar a Gasolinera Vallarta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gasolinera%20Vallarta%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>05</span>Servicio La Estancia</th><td>$22.45</td><td><a aria-label="Cómo llegar a Servicio La Estancia" href="https://www.google.com/maps/dir/?api=1&amp;destination=Servicio%20La%20Estancia%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>06</span>Energéticos del Sol</th><td>$22.49</td><td><a aria-label="Cómo llegar a Energéticos del Sol" href="https://www.google.com/maps/dir/?api=1&amp;destination=Energ%C3%A9ticos%20del%20Sol%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>07</span>Servicio Tesistán</th><td><span class="near">$23.55</span></td><td><a aria-label="Cómo llegar a Servicio Tesistán" href="https://www.google.com/maps/dir/?api=1&amp;destination=Servicio%20Tesist%C3%A1n%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>08</span>Gasolinera El Colli</th><td><span class="near">$23.59</span></td><td><a aria-label="Cómo llegar a Gasolinera El Colli" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gasolinera%20El%20Colli%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>09</span>Servicio Aviación</th><td><span class="above">$23.79</span></td><td><a aria-label="Cómo llegar a Servicio Aviación" href="https://www.google.com/maps/dir/?api=1&amp;destination=Servicio%20Aviaci%C3%B3n%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+<tr><th scope="row"><span>10</span>Combustibles Zapopan</th><td><span class="above">$23.89</span></td><td><a aria-label="Cómo llegar a Combustibles Zapopan" href="https://www.google.com/maps/dir/?api=1&amp;destination=Combustibles%20Zapopan%2C%20Zapopan%2C%20Jalisco%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 21 3l-7 18-3-8z"/></svg>
+Cómo llegar</a></td></tr>
+</tbody></table></div>
+<div class="legend">
+<span><i class="below"></i>Más barata que el promedio</span>
+<span><i class="near"></i>Cerca del promedio</span>
+<span><i class="above"></i>Más cara que el promedio</span>
+</div>
+<p class="note">Precios reportados a la CRE. Confírmalo en la bomba.</p></section>
+<section class="block"><h2>Municipios cercanos</h2><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Guadalajara%2C%20Jalisco%2C%20M%C3%A9xico">Guadalajara<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Tlaquepaque%2C%20Jalisco%2C%20M%C3%A9xico">Tlaquepaque<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Tonal%C3%A1%2C%20Jalisco%2C%20M%C3%A9xico">Tonalá<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gasolineras%20en%20Tlajomulco%2C%20Jalisco%2C%20M%C3%A9xico">Tlajomulco<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</a></div></section>
+<section class="block"><h2>Preguntas frecuentes</h2><details><summary>¿Dónde está la Regular más barata en Zapopan?</summary><p>En Servicio Las Águilas, a $22.19 por litro. Toca “Cómo llegar” para abrir la ruta en Google Maps.</p></details>
+<details><summary>¿Cuánto ahorro si cargo 40 litros?</summary><p>Al pagar $22.19 en lugar de $23.59 por litro de Regular, ahorras $1.40 por litro. En 40 litros son $56.</p></details>
+<details><summary>¿De dónde salen los precios?</summary><p>Usamos los datos abiertos de la Comisión Reguladora de Energía (CRE). Las estaciones reportan sus precios y pueden cambiarlos durante el día.</p></details>
+</section>
+<aside class="cta"><div><h2>Compara antes de cargar</h2><p>Descarga Gas o Menos gratis en tu iPhone.</p></div><a class="download" href="https://apps.apple.com/mx/app/gas-o-menos-gasolina-barata/id6845567341"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.2.7c.2 2.8-2.2 5.4-4.9 5.2-.3-2.6 2.3-5 4.9-5.2ZM21.6 17c-.6 2.1-3 6.4-5.2 6.3-1.4 0-2.2-.9-4-.9s-2.7 1-4 .9C5 23 1.8 15.7 2.7 11.5c.8-4.2 4.6-6.2 7.7-5.1 2.7 1.1 2.5.4 5-.2 2.2-.5 4.6.3 5.9 2.2-4 2.3-3.4 7.1.3 8.6Z"/></svg>
+<span>Descárgala en la<strong>App Store</strong></span></a></aside>
+</div></section></main><script>
+const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+if(motion.matches){
+  const masks=[63,6,91,79,102,109,125,7,127,111];
+  document.querySelectorAll('.sign').forEach(panel=>{
+    const rows=[...panel.querySelectorAll('.led')].map(svg=>({
+      svg, digits:[...svg.querySelectorAll('g')], marks:svg.querySelectorAll('text,circle')
+    }));
+    let timers=[], ready=false, visible=false, next=0;
+    function step(ms,fn){timers.push(setTimeout(fn,ms))}
+    function digit(group,mask){
+      group.querySelectorAll('path').forEach((p,i)=>{
+        p.style.opacity=mask==null?'':mask & (1<<i)?1:.075;
+      });
+    }
+    function marks(row,value){row.marks.forEach(el=>el.style.opacity=value)}
+    function restore(){
+      timers.forEach(clearTimeout);
+      timers=[];
+      rows.forEach(row=>{
+        row.svg.style.opacity='';
+        marks(row,'');
+        row.digits.forEach(g=>digit(g));
+      });
+    }
+    function refresh(){
+      timers=[];
+      const row=rows[next++%rows.length];
+      row.digits.forEach((g,i)=>{
+        step((3-i)*35,()=>{
+          digit(g,0);
+          if(!i)marks(row,.075);
+        });
+        step(165+i*45,()=>{
+          if(!i)marks(row,'');
+          digit(g);
+        });
+      });
+      step(9000,refresh);
+    }
+    function sync(){
+      if(!motion.matches||document.hidden)ready=true;
+      if(!ready)return;
+      restore();
+      const run=visible&&motion.matches&&!document.hidden;
+      panel.classList.toggle('scanning',run);
+      if(run)step(9000,refresh);
+    }
+    function finish(){ready=true;sync()}
+    step(3000,finish);
+    rows.forEach((row,r)=>{
+      step(105,()=>row.svg.style.opacity=.72);
+      step(140,()=>row.svg.style.opacity='');
+      step(350,()=>marks(row,.075));
+      row.digits.forEach((g,i)=>{
+        digit(g,127);
+        step(350,()=>digit(g,0));
+        const start=470+r*460+i*90;
+        step(start,()=>{
+          if(!i)marks(row,'');
+          digit(g,masks[Math.floor(Math.random()*10)]);
+        });
+        step(start+40,()=>digit(g));
+      });
+    });
+    step(1710,finish);
+    document.addEventListener('visibilitychange',sync);
+    motion.addEventListener('change',sync);
+    if(document.hidden)sync();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(entries=>{
+        visible=entries[entries.length-1].isIntersecting;
+        sync();
+      }).observe(panel);
+    }
+  });
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      let delay=0;
+      for(const {target,isIntersecting} of entries){
+        if(!isIntersecting)continue;
+        observer.unobserve(target);
+        if(!motion.matches)continue;
+        if(target.matches('tr')){
+          target.style.setProperty('--delay',delay+'ms');
+          delay+=30;
+        }
+        target.classList.add('enter');
+        target.addEventListener('animationend',event=>{
+          if(event.target===target && event.animationName==='rise' && !target.matches('section'))target.classList.remove('enter');
+        });
+      }
+    });
+    document.querySelectorAll('.benefits,.intro,.wrap>section,.cta,tbody tr').forEach(el=>observer.observe(el));
+  }
+}
+</script></body></html>
