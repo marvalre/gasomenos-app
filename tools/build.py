@@ -299,6 +299,16 @@ def faq_ld(items):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 
 
+def fit(templates, limit, **kw):
+    """First candidate that fits in `limit` chars; otherwise the shortest, cut at a word boundary."""
+    out = [x.format(**kw) for x in (templates if isinstance(templates, list) else [templates])]
+    for o in out:
+        if len(o) <= limit:
+            return o
+    o = min(out, key=len)
+    return o[: limit - 1].rsplit(" ", 1)[0].rstrip(",:;") + "…"
+
+
 def render_page(page, base, date_str):
     up = "../" * len(page.segs)
     canon = f"{base}/{page.url_path()}"
@@ -313,7 +323,9 @@ def render_page(page, base, date_str):
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.APP_NAME}">'
         f'<meta property="og:locale" content="es_MX"><meta property="og:title" content="{t}">'
         f'<meta property="og:description" content="{d}"><meta property="og:url" content="{canon}">'
-        f'<meta property="og:image" content="{base}/icon.png"><meta name="twitter:card" content="summary">'
+        f'<meta property="og:image" content="{base}/icon.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{t}">'
+        f'<meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{base}/icon.png">'
+        f'<meta name="theme-color" content="#16A34A"><meta name="robots" content="index,follow,max-image-preview:large">'
         f'<link rel="icon" href="{up}icon.png"><link rel="stylesheet" href="{up}assets/site.css">{ld}</head>'
         f'<body>{ICONS}<main>{page.body}</main><script src="{up}assets/site.js" defer></script></body></html>\n'
     )
@@ -512,7 +524,10 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
                 min=mn, avg=av, fuel=fname, diff=money(save), total=f"${round(save * 40):d}")))
         else:
             faq.append((C.FAQ_SAVE_Q, C.FAQ_SAVE_A["none"].format(fuel=fname, muni=m["nombre"], min=mn)))
-        if n >= 2:
+        if n >= 2 and r2(fa["max"]) - r2(fa["min"]) < C.SPREAD_MIN:
+            faq.append((C.FAQ_SPREAD_Q.format(muni=m["nombre"]),
+                        C.FAQ_SAME_A.format(n=n, muni=m["nombre"], fuel=fname, min=mn)))
+        elif n >= 2:
             spread = r2(fa["max"]) - r2(fa["min"])
             faq.append((C.FAQ_SPREAD_Q.format(muni=m["nombre"]),
                         C.FAQ_SPREAD_A["wide" if spread >= C.SPREAD_WIDE_FROM else "narrow"].format(
@@ -543,8 +558,8 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
             f'<section class="block"><h2>{C.MUNI_FAQ_H2}</h2>{faq_html(faq)}</section>'
             f'{cta()}</div></section>'
         )
-        title = C.MUNI_TITLE.format(muni=m["nombre"], state=sname, fuel=fname, min=mn)
-        desc = C.MUNI_DESC.format(muni=m["nombre"], state=sname, fuel=fname, min=mn, avg=av, n=agg.n)
+        title = fit(C.MUNI_TITLE, C.TITLE_MAX, muni=m["nombre"], short=sshort, fuel=fname, min=mn)
+        desc = fit(C.MUNI_DESC, C.DESC_MAX, muni=m["nombre"], state=sname, fuel=fname, min=mn, avg=av, n=agg.n)
         pages.append(Page(segs, title, desc, body,
                           [breadcrumb_ld(base, [(l, s) for l, s in crumbs]), faq_ld(faq)]))
     n_muni_pages = len(pages)
@@ -599,8 +614,8 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
             f'<p class="lead">{C.STATE_ALL_MUNI_LEAD.format(n=len(mids))}</p><ul class="mlist">{mlist}</ul></section>'
             f'{cta()}</div></section>'
         )
-        title = C.STATE_TITLE.format(state=sname, min=mn)
-        desc = C.STATE_DESC.format(state=sname, min=mn, avg=av, n=agg.n, m=len(mids))
+        title = fit(C.STATE_TITLE, C.TITLE_MAX, state=sname, min=mn)
+        desc = fit(C.STATE_DESC, C.DESC_MAX, state=sname, min=mn, avg=av, n=agg.n, m=len(mids))
         faq = [
             (C.FAQ_CHEAPEST_Q.format(fuel=fname, muni=sname),
              C.FAQ_CHEAPEST_A["many"].format(station=f"{top[0]['name']} ({top[0]['muni_name']})", min=mn)),
@@ -634,7 +649,7 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
         f'<section><h2>{C.NAT_TABLE_H2}</h2>{table(C.NAT_TABLE_ARIA, C.NAT_TABLE_COLS, trs)}'
         f'<p class="note">{C.DISCLAIMER}</p></section>{cta()}</div></section>'
     )
-    pages.append(Page(segs, C.NAT_TITLE.format(min=mn), C.NAT_DESC.format(min=mn, avg=av), body, [breadcrumb_ld(base, crumbs)]))
+    pages.append(Page(segs, fit(C.NAT_TITLE, C.TITLE_MAX, min=mn), fit(C.NAT_DESC, C.DESC_MAX, min=mn, avg=av), body, [breadcrumb_ld(base, crumbs)]))
 
     # ---- home: totem = municipio with the lowest average Regular (>= 10 stations with that price)
     cands = [(muni_agg[i].fuel["regular"]["avg"], i) for i in ids
@@ -655,13 +670,13 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
         f'<p>{C.HOME_LEAD}</p>{download_btn()}</div><div class="visual">{totem(hcap, hrows)}</div></div>'
         f'<div class="benefits">'
         + "".join(f'<div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" '
-                  f'stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg><h3>{e(t)}</h3><p>{e(x)}</p></div>'
+                  f'stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg><h2>{e(t)}</h2><p>{e(x)}</p></div>'
                   for d, (t, x) in zip(BENEFIT_ICONS, C.BENEFITS))
         + f'</div><section class="block" id="estados"><h2>{C.HOME_STATES_H2}</h2>{links_grid(state_links)}'
         f'<p class="note"><a href="gasolina/">{C.HOME_NATIONAL_LINK}</a></p></section></div></section>'
     )
-    pages.append(Page([], C.HOME_TITLE.format(price=money(nat_agg.fuel["regular"]["min"])),
-                      C.HOME_DESC.format(price=money(nat_agg.fuel["regular"]["min"])), body, [breadcrumb_ld(base, [(C.NAV_HOME, [])])]))
+    pages.append(Page([], fit(C.HOME_TITLE, C.TITLE_MAX, price=money(nat_agg.fuel["regular"]["min"])),
+                      fit(C.HOME_DESC, C.DESC_MAX, price=money(nat_agg.fuel["regular"]["min"])), body, [breadcrumb_ld(base, [(C.NAV_HOME, [])])]))
 
     # ---- write
     if os.path.isdir(out_dir):
@@ -677,9 +692,17 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
         sizes["/".join(pg.segs) or "(home)"] = len(data)
     for name in ("site.css", "site.js"):
         shutil.copy(os.path.join(ROOT, "assets", name), os.path.join(out_dir, "assets", name))
-    for name in ("privacidad.html", "soporte.html", "icon.png"):
-        shutil.copy(os.path.join(ROOT, name), os.path.join(out_dir, name))
-    urls = [f"{base}/{pg.url_path()}" for pg in pages]
+    shutil.copy(os.path.join(ROOT, "icon.png"), os.path.join(out_dir, "icon.png"))
+    for name in ("privacidad.html", "soporte.html"):   # visible content untouched; only head metadata is added
+        with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+            doc = f.read()
+        extra = (f'<meta name="description" content="{e(C.STATIC_DESC[name])}">'
+                 f'<link rel="canonical" href="{base}/{name}">'
+                 f'<meta name="theme-color" content="#16A34A"><link rel="icon" href="icon.png">')
+        doc = doc.replace("</title>", "</title>" + extra, 1)
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
+            f.write(doc)
+    urls = [f"{base}/{pg.url_path()}" for pg in pages] + [f"{base}/privacidad.html", f"{base}/soporte.html"]
     urls.sort()
     with open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

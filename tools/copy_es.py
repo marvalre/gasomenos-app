@@ -58,7 +58,7 @@ BENEFITS = [
 ]
 HOME_STATES_H2 = "Precios por estado"
 HOME_NATIONAL_LINK = "Ver el resumen nacional de precios"
-HOME_TITLE = "Gasolina más barata en México hoy: Regular desde {price} | Gas o Menos"
+HOME_TITLE = ["Gasolina barata en México hoy: {price} | Gas o Menos", "Gasolina barata en México hoy: {price}"]
 HOME_DESC = ("Compara precios de gasolina en México con datos oficiales de la CRE. "
              "Hoy la Regular más barata cuesta {price} por litro. App gratis para iPhone.")
 
@@ -69,7 +69,7 @@ NAT_COMPARE = "La Regular más barata del país cuesta <span>{min}</span> por li
 NAT_TABLE_H2 = "Gasolina Regular por estado"
 NAT_TABLE_ARIA = "Precio promedio de gasolina Regular por estado"
 NAT_TABLE_COLS = ["Estado", "Regular prom.", "Ver"]
-NAT_TITLE = "Precio de la gasolina en México hoy: Regular desde {min} | Gas o Menos"
+NAT_TITLE = ["Precio de la gasolina en México hoy: {min} | Gas o Menos", "Precio de la gasolina en México: {min}"]
 NAT_DESC = ("Precio de la gasolina en los 32 estados de México. Hoy la Regular más barata cuesta {min} y el "
             "promedio nacional es {avg} por litro.")
 SEE_STATE = "Ver precios"
@@ -87,7 +87,7 @@ STATE_TOP_ARIA = "Gasolineras más baratas de gasolina Regular en {state}"
 STATE_CHEAP_MUNI_H2 = "Municipios con la Regular más barata"
 STATE_ALL_MUNI_H2 = "Todos los municipios de {state} con precios"
 STATE_ALL_MUNI_LEAD = "Promedio de gasolina Regular por municipio. {n} municipios con gasolineras reportadas."
-STATE_TITLE = "Gasolina más barata en {state} hoy: Regular desde {min} | Gas o Menos"
+STATE_TITLE = ["Gasolina barata en {state} hoy: {min} | Gas o Menos", "Gasolina barata en {state} hoy: {min}", "Gasolina en {state}: {min}"]
 STATE_DESC = ("Precios de gasolina en {state}: la Regular más barata cuesta {min} hoy y el promedio es {avg} "
               "por litro. Compara {n} gasolineras en {m} municipios.")
 
@@ -107,9 +107,20 @@ MUNI_TOP_H2 = {"many": "Las 10 gasolineras más baratas", "few": "Las gasolinera
 MUNI_TABLE_ARIA = "Precios de gasolina {fuel} en {muni}"
 MUNI_NEARBY_H2 = "Municipios cercanos"
 MUNI_FAQ_H2 = "Preguntas frecuentes"
-MUNI_TITLE = "Gasolina más barata en {muni}, {state} hoy: {fuel} desde {min} | Gas o Menos"
-MUNI_DESC = ("{fuel} más barata en {muni}, {state}: {min} por litro hoy. Promedio {avg}. "
-             "Compara {n} gasolineras y llega con Google Maps.")
+MUNI_TITLE = [
+    "Gasolina barata en {muni}, {short} hoy: {min} | Gas o Menos",
+    "Gasolina barata en {muni}, {short} hoy: {min}",
+    "Gasolina en {muni}, {short}: {min}",
+    "Gasolina en {muni}: {min}",
+]
+TITLE_MAX = 60
+DESC_MAX = 155
+MUNI_DESC = [
+    "{fuel} más barata en {muni}, {state}: {min} por litro hoy. Promedio {avg}. Compara {n} gasolineras y llega con Google Maps.",
+    "{fuel} más barata en {muni}, {state}: {min} por litro hoy. Promedio {avg}. Compara {n} gasolineras.",
+    "{fuel} más barata en {muni}: {min} por litro hoy. Promedio {avg}. Compara {n} gasolineras.",
+    "{fuel} más barata en {muni}: {min} por litro hoy.",
+]
 
 FAQ_CHEAPEST_Q = "¿Dónde está la {fuel} más barata en {muni}?"
 FAQ_CHEAPEST_A = {
@@ -122,6 +133,7 @@ FAQ_SAVE_A = {
     "none": "Hoy no hay diferencia entre la {fuel} más barata y el promedio de {muni}: ambos están en {min} por litro.",
 }
 FAQ_SPREAD_Q = "¿Qué tanto cambia el precio entre gasolineras de {muni}?"
+FAQ_SAME_A = "Las {n} gasolineras de {muni} cobran {min} por litro de {fuel}. Hoy no hay diferencia entre ellas."
 FAQ_SPREAD_A = {
     "wide": "La {fuel} va de {min} a {max} por litro, una diferencia de {diff}. Vale la pena comparar antes de cargar.",
     "narrow": "La {fuel} va de {min} a {max} por litro, una diferencia de solo {diff}. Los precios son muy parecidos.",
@@ -137,3 +149,9 @@ SPREAD_WIDE_FROM = 1.0   # pesos per liter between min and max to call the sprea
 # ---- fallbacks and errors
 NO_DATA = "n/d"
 DUP_HINT = "Estación {n}"
+
+SPREAD_MIN = 0.01   # below this the prices count as identical
+STATIC_DESC = {
+    "privacidad.html": "Política de privacidad de Gas o Menos: la app no usa cuentas, anuncios ni rastreo y tus recorridos son privados.",
+    "soporte.html": "Soporte de Gas o Menos: ayuda, preguntas frecuentes y contacto para la app gratuita de gasolina barata para iPhone.",
+}

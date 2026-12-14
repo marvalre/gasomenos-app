@@ -41,3 +41,10 @@ Status: DONE (with the notes below). Built with the cached inputs only (no netwo
 - Duplicate cleaned names in one table get a gray 12px second line: the CRE legal name if the names differ, else "Estacion N" ordered by price then place_id (copy in `copy_es.DUP_HINT`).
 - "Como llegar" icon: the sprite svg lacked a viewBox (that made it look like a chevron); now it is the design's navigation arrow, 14px, green.
 - Checked home, national, Jalisco, Oaxaca, CDMX, Zapopan, Guadalajara at 390 and 1280 px: no horizontal overflow, no empty sections, numbers consistent. Found and fixed an outlier Regular of 15.94 driving the home/national titles (median band lowered to 0.7x); home and national now say $18.39.
+
+## QA round
+- Titles: candidate lists in `copy_es.py` (e.g. "Gasolina barata en Zapopan, Jal. hoy: $23.29 | Gas o Menos"); the first that fits 60 chars wins (drop brand, then state, then shorten). Result: 0 of 1,578 over 60.
+- Descriptions: candidate lists too, 155 max with a word-boundary cut as last resort: 0 over 155.
+- Identical prices (min == max, n >= 2) use a dedicated sentence; `$0.00` appears on no page (checked all 1,578).
+- `privacidad.html` and `soporte.html`: build adds description, canonical, theme-color and icon link to the head of the copies in `_site` (visible content unchanged) and both are in the sitemap.
+- SEO pass: added twitter title/description/image, theme-color, robots max-image-preview; og:image (icon.png absolute), favicon, `lang="es-MX"` and canonical were already present; benefits headings changed from h3 to h2 so the heading order is h1 > h2 (same look); confirmed home links to all 32 states and each state page links to all its municipios (Jalisco: 114 of 114). No webfonts (system font stack); the only blocking resource is one small CSS file. Brand img alt is empty on purpose (decorative, next to the name text).
