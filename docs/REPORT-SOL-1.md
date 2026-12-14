@@ -3,12 +3,12 @@
 Status: DONE (with the notes below). Built with the cached inputs only (no network).
 
 ## Numbers (build date 2026-12-14, cached CRE files)
-- Stations total in places.xml: 15,055 (5 without coordinates, 1,218 without any valid price)
-- Stations priced: 13,832 | assigned: 13,828 (13,822 inside a polygon, 6 by nearest polygon within 2 km) | skipped: 4 (outside every polygon and > 2 km)
-- Price entries discarded as typos: 20 (see decisions)
+- Stations total in places.xml: 15,055 (5 without coordinates, 1,220 without any valid price)
+- Stations priced: 13,830 | assigned: 13,826 (13,820 inside a polygon, 6 by nearest polygon within 2 km) | skipped: 4 (outside every polygon and > 2 km)
+- Price entries discarded as typos: 29 (see decisions)
 - Pages: 1,544 municipio + 32 state + 1 national + home = 1,578; plus sitemap.xml, robots.txt
-- `_site` total: 26.1 MB (all HTML about 25 MB; shared CSS/JS are separate files in `assets/`)
-- Municipio page: average 15.9 KB (Zapopan 17.7 KB). 18 pages exceed 20 KB: they are state pages (largest: `gasolina/oaxaca/` 30.0 KB) because they list every municipio with a price
+- `_site` total: 26.5 MB (all HTML about 25 MB; shared CSS/JS are separate files in `assets/`)
+- Municipio page: average 16.2 KB. 19 pages exceed 20 KB: they are state pages (largest: `gasolina/oaxaca/` 30.4 KB) because they list every municipio with a price
 - Tests: 15 unittest tests, all pass (`python3 -m unittest discover -s tests`); build takes about 3 s
 - `data/municipios.json`: 11.2 MB (target < 12 MB), Douglas-Peucker tolerance 0.0004 deg, 4 decimals. Station assignment differs from the full 172 MB file for 26 of 15,050 stations (0.173%; 6 of those fall outside the simplified polygons and are recovered by the 2 km rule). Tolerance 0.0008 gave 7.4 MB but 0.35%.
 
@@ -20,7 +20,7 @@ Status: DONE (with the notes below). Built with the cached inputs only (no netwo
 - Base URL is one value: `--base-url` (default `https://marvalre.github.io/gasomenos-app`). Internal links are relative, so the site works under a subpath or a custom domain; only canonical, og:url, JSON-LD and sitemap use the base URL.
 
 ## Decisions
-- Price sanity: a CRE price is dropped if outside 10-40 MXN or outside 0.6x-1.5x of that fuel's national median (catches values like 0.01 and a Regular at 13.59). Not invented numbers, just removal of obvious typos. A place can appear several times in prices.xml (one entry per fuel); entries are merged.
+- Price sanity: a CRE price is dropped if outside 10-40 MXN or outside 0.7x-1.5x of that fuel's national median (catches values like 0.01 and Regulars at 13.59 and 15.94). Not invented numbers, just removal of obvious typos. A place can appear several times in prices.xml (one entry per fuel); entries are merged.
 - Tone colors (green/gray/red) use the app's thresholds computed over the municipio's prices of the main fuel (not a plain average comparison); with fewer than 4 priced stations every row is gray, same as the app. Green rows have no span (the design's default), gray = `.near`, red = `.above`.
 - Main fuel is Regular; if a municipio has no Regular price the first available fuel is used for the table and comparisons.
 - Municipio comparison sentence compares the municipio AVERAGE with the state average (the mock's sentence is ambiguous and this one varies naturally: cheaper / pricier / equal). Templates also vary by station count (many / few / one) and by price spread in the FAQ.
@@ -36,3 +36,8 @@ Status: DONE (with the notes below). Built with the cached inputs only (no netwo
 - GitHub Pages "Source = GitHub Actions" must be enabled by the owner; the custom domain is just a `--base-url` change.
 - Only 3 FAQ-style templates per page type; copy review by a copywriter is expected (`tools/copy_es.py`).
 - No automated check of the generated HTML against the mock beyond a visual look at Zapopan on a narrow viewport (digits, table, legend all rendered; desktop breakpoint not eyeballed).
+
+## Fix round 1
+- Duplicate cleaned names in one table get a gray 12px second line: the CRE legal name if the names differ, else "Estacion N" ordered by price then place_id (copy in `copy_es.DUP_HINT`).
+- "Como llegar" icon: the sprite svg lacked a viewBox (that made it look like a chevron); now it is the design's navigation arrow, 14px, green.
+- Checked home, national, Jalisco, Oaxaca, CDMX, Zapopan, Guadalajara at 390 and 1280 px: no horizontal overflow, no empty sections, numbers consistent. Found and fixed an outlier Regular of 15.94 driving the home/national titles (median band lowered to 0.7x); home and national now say $18.39.

@@ -206,7 +206,7 @@ tbody tr:first-child:hover{background:#d7f4e1}
 td.fx,th.fx{display:none}
 td.fx{font-weight:500;color:var(--sub)}
 td:nth-child(2).fx{color:var(--sub)}
-th small{display:block;font-weight:400;font-size:.8em;margin-top:2px}
+th small{display:block;font-weight:400;font-size:12px;line-height:1.3;margin-top:2px;color:var(--sub);white-space:normal}
 .stats{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:20px}
 .stats div{background:#ffffffcc;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .stats b{display:block;font-size:clamp(18px,4.6vw,26px);letter-spacing:-.02em}
@@ -222,3 +222,4 @@ th small{display:block;font-weight:400;font-size:.8em;margin-top:2px}
 @media(min-width:1000px){.mlist{columns:4}}
 .i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .led path{fill:currentColor}
+td svg.i{width:14px;height:14px;margin-right:6px}

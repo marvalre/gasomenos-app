@@ -26,7 +26,7 @@ DEFAULT_BASE = "https://marvalre.github.io/gasomenos-app"
 PLACES_URL = "https://publicacionexterna.azurewebsites.net/publicaciones/places"
 PRICES_URL = "https://publicacionexterna.azurewebsites.net/publicaciones/prices"
 PRICE_MIN, PRICE_MAX = 10.0, 40.0     # pesos/L; anything else in the CRE feed is a typo (0.01, 99...)
-MEDIAN_LOW, MEDIAN_HIGH = 0.6, 1.5   # of the national median of each fuel
+MEDIAN_LOW, MEDIAN_HIGH = 0.7, 1.5   # of the national median of each fuel
 NEAR_KM = 2.0
 FUELS = C.FUEL_ORDER
 
@@ -178,8 +178,8 @@ ICONS = (
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
     '<path id="i-go" d="M5 12h14m-6-6 6 6-6 6"/><path id="i-rt" d="M3 10 21 3l-7 18-3-8z"/></defs></svg>'
 )
-GO = '<svg class="i" aria-hidden="true"><use href="#i-go"/></svg>'
-ROUTE = '<svg class="i" aria-hidden="true"><use href="#i-rt"/></svg>'
+GO = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-go"/></svg>'
+ROUTE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rt"/></svg>'
 PIN = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" '
        'stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>')
 APPLE = ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.2.7c.2 2.8-2.2 5.4-4.9 5.2-.3-2.6 2.3-5 '
@@ -350,8 +350,30 @@ def totem_rows(agg, with_avg=True):
     return [(C.FUEL_NAMES[f], agg.fuel[f]["min"], agg.fuel[f]["avg"] if with_avg else None) for f in FUELS if f in agg.fuel]
 
 
+def duplicate_hints(stations, fuel):
+    """Short gray hint for rows whose cleaned name repeats in the same table."""
+    groups = defaultdict(list)
+    for s in stations:
+        groups[s["name"]].append(s)
+    hints = {}
+    for grp in groups.values():
+        if len(grp) < 2:
+            continue
+        raws = [" ".join(g["raw"].split()) for g in grp]
+        if len(set(raws)) == len(raws):
+            for g, r in zip(grp, raws):
+                t = r.title() if r.isupper() else r
+                hints[g["id"]] = t if len(t) <= 42 else t[:41].rstrip() + "…"
+        else:
+            order = sorted(grp, key=lambda g: (g["p"][fuel], int(g["id"]) if g["id"].isdigit() else 0, g["id"]))
+            for n, g in enumerate(order, 1):
+                hints[g["id"]] = C.DUP_HINT.format(n=n)
+    return hints
+
+
 def station_rows(stations, fuel, thresholds, segs, show_muni=False):
     rows = []
+    hints = duplicate_hints(stations, fuel)
     for rank, s in enumerate(stations, 1):
         price = s["p"][fuel]
         cell = money(price)
@@ -362,7 +384,8 @@ def station_rows(stations, fuel, thresholds, segs, show_muni=False):
             elif tier == stats.EXPENSIVE:
                 cell = f'<span class="above">{cell}</span>'
         name = e(s["name"])
-        small = f"<small>{e(s['muni_name'])}</small>" if show_muni else ""
+        bits = ([s["muni_name"]] if show_muni else []) + ([hints[s["id"]]] if s["id"] in hints else [])
+        small = f"<small>{e(' · '.join(bits))}</small>" if bits else ""
         link = (f'<a aria-label="{e(C.HOW_TO_GET_ARIA.format(name=s["name"]))}" href="{maps_dir(s["lat"], s["lon"])}">'
                 f'{ROUTE}{C.HOW_TO_GET}</a>')
         row = [f'<span>{rank:02d}</span>{name}{small}', cell]

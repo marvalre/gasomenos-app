@@ -136,3 +136,4 @@ SPREAD_WIDE_FROM = 1.0   # pesos per liter between min and max to call the sprea
 
 # ---- fallbacks and errors
 NO_DATA = "n/d"
+DUP_HINT = "Estación {n}"
