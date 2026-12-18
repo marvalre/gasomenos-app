@@ -224,3 +224,15 @@ th small{display:block;font-weight:400;font-size:12px;line-height:1.3;margin-top
 .led path{fill:currentColor}
 td svg.i{width:14px;height:14px;margin-right:6px}
 .benefits h2{font-size:21px;margin:14px 0 7px}
+
+/* ---- guides, footer links */
+.intro.solo{grid-template-columns:1fr}
+.prose{margin-block:36px}
+.prose p{max-width:660px;margin-top:12px}
+.prose p a{color:var(--green);font-weight:650}
+.prose .tablebox{margin-top:14px}
+.links.guides a small{display:block;font-size:13px;margin-top:4px;font-weight:400}
+.sitefoot{padding:28px 0 40px;font-size:14px}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--line);padding-top:20px}
+.sitefoot a{color:var(--sub);font-weight:600}
+.sitefoot a:hover{color:var(--ink)}

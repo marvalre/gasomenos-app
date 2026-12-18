@@ -155,3 +155,181 @@ STATIC_DESC = {
     "privacidad.html": "Política de privacidad de Gas o Menos: la app no usa cuentas, anuncios ni rastreo y tus recorridos son privados.",
     "soporte.html": "Soporte de Gas o Menos: ayuda, preguntas frecuentes y contacto para la app gratuita de gasolina barata para iPhone.",
 }
+
+# ---- footer and cross links
+FOOT_LABEL = "Más en Gas o Menos"
+FOOT_GUIDES = "Guías"
+HOME_FUELS_H2 = "Precio por combustible"
+HOME_GUIDES_H2 = "Guías"
+NAT_FUELS_H2 = "Precio por tipo de combustible"
+NAT_GUIDES_H2 = "Guías para ahorrar"
+
+# ---- national fuel pages (/gasolina/regular/, /premium/, /diesel/)
+# art: article; noun: how the fuel is named in a sentence; cheap: "barata"/"barato"
+FUEL_PAGES = {
+    "regular": {"slug": "regular", "label": "Regular (Magna)", "crumb": "Regular",
+                "art": "la", "Art": "La", "noun": "gasolina Regular", "cheap": "barata",
+                "h1": "Precio de la gasolina <em>Regular</em> (Magna) hoy en México",
+                "title": ["Precio de la gasolina Regular (Magna) hoy en México", "Precio de la gasolina Regular hoy en México"]},
+    "premium": {"slug": "premium", "label": "Premium", "crumb": "Premium",
+                "art": "la", "Art": "La", "noun": "gasolina Premium", "cheap": "barata",
+                "h1": "Precio de la gasolina <em>Premium</em> hoy en México",
+                "title": ["Precio de la gasolina Premium hoy en México | Gas o Menos", "Precio de la gasolina Premium hoy en México"]},
+    "diesel": {"slug": "diesel", "label": "Diésel", "crumb": "Diésel",
+               "art": "el", "Art": "El", "noun": "diésel", "cheap": "barato",
+               "h1": "Precio del <em>diésel</em> hoy en México",
+               "title": ["Precio del diésel hoy en México | Gas o Menos", "Precio del diésel hoy en México"]},
+}
+FUEL_SUB = "Mínimo y promedio nacional en pesos por litro, con {n} gasolineras que reportan {noun}."
+FUEL_COMPARE = "{Art} {noun} más {cheap} del país cuesta <span>{min}</span> por litro. El promedio nacional es <span>{avg}</span>."
+FUEL_TABLE_H2 = "Precio de {art} {noun} por estado"
+FUEL_TABLE_ARIA = "Precio promedio y mínimo de {art} {noun} por estado"
+FUEL_TABLE_COLS = ["Estado", "Promedio", "Mínimo", "Ver"]
+FUEL_TOP_H2 = "Las 10 gasolineras más baratas del país para {art} {noun}"
+FUEL_TOP_ARIA = "Gasolineras más baratas del país para {art} {noun}"
+FUEL_OTHERS_H2 = "Otros combustibles y guías"
+FUEL_DESC = [
+    "Precio de {art} {noun} hoy en México: la más {cheap} cuesta {min} por litro y el promedio nacional es {avg}. Ranking por estado y 10 gasolineras.",
+    "Precio de {art} {noun} hoy: la más {cheap} cuesta {min} por litro y el promedio nacional es {avg}. Ranking por estado.",
+    "{Art} {noun} más {cheap} cuesta {min} por litro hoy. Promedio nacional {avg}.",
+]
+FUEL_FAQ_PRICE_Q = "¿Cuánto cuesta hoy el litro de {noun} en México?"
+FUEL_FAQ_PRICE_A = "El promedio nacional es {avg} por litro y el precio más bajo reportado es {min}, según {n} gasolineras con precio de {noun}."
+FUEL_FAQ_STATE_Q = "¿En qué estado es más {cheap} {art} {noun}?"
+FUEL_FAQ_STATE_A = "Hoy {state} tiene el promedio más bajo, con {low} por litro. El más alto es el de {state_hi}, con {high} por litro."
+FUEL_FAQ_SAVE_Q = "¿Cuánto ahorro si cargo 40 litros?"
+FUEL_FAQ_SAVE_A = {
+    "saves": "Al pagar {min} en lugar de {avg} por litro, ahorras {diff} por litro. En 40 litros son {total}. La gasolinera más barata del país puede no quedarte cerca, así que compara también en tu municipio.",
+    "none": "Hoy no hay diferencia entre el precio más bajo y el promedio nacional: ambos están en {min} por litro.",
+}
+
+# ---- guides
+GUIDES_INDEX_TITLE = ["Guías de gasolina en México | Gas o Menos", "Guías de gasolina en México"]
+GUIDES_INDEX_DESC = ("Guías cortas y honestas para ahorrar en gasolina en México: cómo cargar, Regular o Premium, "
+                     "de dónde salen los precios y cuánto cuesta llenar el tanque.")
+GUIDES_INDEX_H1 = "Guías para pagar <em>menos</em> por tu gasolina"
+GUIDES_INDEX_LEAD = "Lecturas cortas, sin rodeos, con datos de precios del día."
+GUIDES_CRUMB = "Guías"
+GUIDE_READ = "Leer guía"
+GUIDE_FAQ_H2 = "Preguntas frecuentes"
+
+GUIDES = {
+    "ahorrar": {
+        "slug": "como-ahorrar-gasolina", "short": "Cómo ahorrar gasolina",
+        "blurb": "Hábitos al manejar, cuidados del auto y cómo comparar precios antes de cargar.",
+        "title": ["Cómo ahorrar gasolina: consejos y comparar precios", "Cómo ahorrar gasolina: consejos prácticos"],
+        "desc": "Consejos prácticos para gastar menos gasolina al manejar y al cargar, con un ejemplo real de ahorro comparando precios en México hoy.",
+        "h1": "Cómo <em>ahorrar</em> gasolina",
+        "lead": "Pequeños hábitos que se notan en el gasto del mes, sin trucos ni promesas exageradas.",
+        "sections": [
+            ("Maneja con suavidad",
+             ["Acelerar y frenar de golpe gasta más combustible que avanzar con calma. Mira lejos, anticipa el tráfico y suelta el acelerador antes de frenar. En carretera, una velocidad constante suele rendir más que subir y bajar el ritmo.",
+              "Si vas a esperar varios minutos detenido, apagar el motor evita quemar gasolina sin avanzar."]),
+            ("Cuida tu auto",
+             ["Las llantas con poca presión aumentan la resistencia y, con ella, el consumo. Revisa la presión que indica el fabricante (está en el manual o en una etiqueta en la puerta). Mantén al día la afinación y no cargues peso que no necesitas en la cajuela."]),
+            ("Planea tus cargas",
+             ["Junta tus pendientes en un solo recorrido en lugar de hacer varios viajes cortos con el motor frío. Carga en una gasolinera que te quede de paso: dar una vuelta larga para ahorrar unos centavos puede costarte más en combustible del que ahorras."]),
+            ("Compara precios antes de cargar",
+             ["El precio por litro cambia de una gasolinera a otra, incluso dentro de la misma ciudad. Hoy, con datos del {date}, la gasolina Regular más barata del país cuesta {reg_min} por litro y el promedio nacional es {reg_avg}. La diferencia es de {save_l} por litro: en una carga de 40 litros son {save40}.",
+              "Ese es un ejemplo nacional. Lo que importa es la diferencia entre las gasolineras que tienes cerca, y eso lo ves en la página de tu municipio o en la app. Mira también el <a href=\"{u_regular}\">precio nacional de la Regular</a>."]),
+        ],
+        "faq": [
+            ("¿Conviene desviarme para cargar más barato?",
+             "Solo si el ahorro supera lo que gastas en el desvío. Multiplica la diferencia por litro por los litros que vas a cargar y compárala con el combustible extra del trayecto. Con la diferencia de hoy en Regular, 40 litros ahorran {save40}."),
+            ("¿Usar gasolina Premium hace que rinda más?",
+             "No necesariamente. Si el fabricante de tu auto no la pide, pagar más por Premium no tiene un beneficio comprobado para ti. Revisa la guía de Magna o Premium."),
+            ("¿Cada cuánto debo comparar precios?",
+             "Antes de cargar. Las estaciones pueden cambiar su precio en cualquier momento, así que lo ideal es mirar el precio del día y confirmarlo en la bomba."),
+        ],
+    },
+    "premium": {
+        "slug": "magna-o-premium", "short": "Magna o Premium",
+        "blurb": "Qué cambia entre Regular y Premium, y cuándo vale la pena pagar la diferencia.",
+        "title": ["Magna o Premium: diferencias y cuándo conviene", "Magna o Premium: cuál conviene"],
+        "desc": "Qué diferencia hay entre gasolina Magna (Regular) y Premium, cuándo conviene usar Premium y cuánto cuesta hoy la diferencia en México.",
+        "h1": "Magna o Premium: <em>cuál</em> te conviene",
+        "lead": "La respuesta corta: la que pide el fabricante de tu auto.",
+        "sections": [
+            ("¿Qué las diferencia?",
+             ["La Regular (conocida como Magna) y la Premium se distinguen sobre todo por el octanaje. El octanaje mide qué tanto resiste el combustible a encenderse antes de tiempo dentro del motor. La Premium tiene un octanaje mayor.",
+              "Un octanaje mayor no significa que la gasolina tenga más energía ni que el auto vaya a rendir más por sí mismo. Sirve para motores que fueron diseñados para aprovecharlo."]),
+            ("¿Cuándo tiene sentido la Premium?",
+             ["Cuando el fabricante de tu auto la recomienda o la exige. Lo encuentras en el manual del propietario o en la tapa del tanque. Muchos motores de alto desempeño o con turbo están en ese caso.",
+              "Si tu manual solo pide Regular, pagar Premium no te da un beneficio comprobado. Es dinero que puedes ahorrar."]),
+            ("Cómo decidir en tres pasos",
+             ["Primero, revisa el manual o la tapa del tanque para ver qué combustible indica el fabricante. Segundo, si indica Regular, carga Regular y ahorra la diferencia. Tercero, si indica Premium, cárgala y compara entre gasolineras, porque el precio también cambia de una estación a otra. Si tienes dudas, pregunta en la agencia de tu marca."]),
+            ("Cuánto cuesta la diferencia hoy",
+             ["Con datos del {date}, el promedio nacional de la Premium es {prem_avg} por litro y el de la Regular es {reg_avg}. La Premium cuesta {gap} más por litro, es decir {gap40} más en una carga de 40 litros.",
+              "Consulta los precios del día de la <a href=\"{u_regular}\">gasolina Regular</a> y de la <a href=\"{u_premium}\">gasolina Premium</a>. También puedes comparar gasolineras cercanas en la app."]),
+        ],
+        "faq": [
+            ("¿Qué pasa si uso Regular en un auto que pide Premium?",
+             "Depende del motor. Algunos ajustan su funcionamiento y pierden algo de desempeño, otros no están pensados para eso. Revisa el manual y sigue lo que indique el fabricante."),
+            ("¿La Premium es mejor para el motor?",
+             "Solo si el motor está diseñado para ella. En un auto que pide Regular no hay una ventaja comprobada por usar Premium."),
+            ("¿Cuánto más cara es la Premium?",
+             "Hoy, en promedio nacional, {gap} por litro más que la Regular, o {gap40} más por 40 litros."),
+        ],
+    },
+    "precios": {
+        "slug": "de-donde-salen-los-precios", "short": "De dónde salen los precios",
+        "blurb": "Quién publica los precios, cada cuánto se actualizan y por qué confirmarlos en la bomba.",
+        "title": ["¿De dónde salen los precios de la gasolina?", "De dónde salen los precios de la gasolina"],
+        "desc": "Los precios de gasolina vienen de lo que las estaciones reportan al regulador de energía (CRE). Cómo se actualizan y por qué confirmarlos en la bomba.",
+        "h1": "¿De dónde salen los <em>precios</em> de la gasolina?",
+        "lead": "Una explicación sencilla de los datos que usamos y de sus límites.",
+        "sections": [
+            ("Quién los publica",
+             ["Los precios que ves aquí son los que cada gasolinera reporta al regulador de energía de México, la Comisión Reguladora de Energía (CRE). El regulador publica esos datos como información abierta, y los publica todos los días.",
+              "Gas o Menos no pone ni cambia los precios, y no es una página del gobierno: toma la publicación de la CRE y la ordena para que sea fácil comparar."]),
+            ("Qué hacemos con los datos",
+             ["En la actualización del {date} había precios de {n} gasolineras. Ubicamos cada una en su municipio con sus coordenadas, calculamos mínimos y promedios, y descartamos {dropped} precios que parecen errores de captura, por ejemplo cifras imposibles para un litro de combustible.",
+              "Este sitio se reconstruye cada día con la publicación más reciente."]),
+            ("Por qué confirmar en la bomba",
+             ["Aunque los datos se publican a diario, una gasolinera puede cambiar su precio durante el día, y puede haber un retraso entre el cambio y el reporte. También pueden existir errores de captura que no detectamos.",
+              "Por eso conviene tomar el precio del sitio o de la app como una guía para decidir a dónde ir, y confirmar el precio final en la pantalla de la bomba antes de cargar. Para ver cifras del día, empieza por el <a href=\"{u_nacional}\">resumen nacional</a>."]),
+        ],
+        "faq": [
+            ("¿Cada cuánto se actualizan los precios?",
+             "La CRE publica los datos a diario y este sitio se reconstruye cada día con esa publicación. Una gasolinera puede cambiar su precio entre una publicación y otra."),
+            ("¿Por qué el precio de la bomba es distinto al del sitio?",
+             "Porque la estación pudo cambiar su precio después de reportarlo, o porque hubo un error de captura. El precio válido es el que muestra la bomba."),
+            ("¿Gas o Menos es una página oficial?",
+             "No. Usamos datos abiertos de la CRE, pero somos una app y un sitio independientes."),
+        ],
+    },
+    "tanque": {
+        "slug": "cuanto-cuesta-llenar-el-tanque", "short": "Cuánto cuesta llenar el tanque",
+        "blurb": "Tabla de costo por tamaño de tanque con el precio promedio nacional de hoy.",
+        "title": ["¿Cuánto cuesta llenar el tanque? Tabla por litros", "¿Cuánto cuesta llenar el tanque?"],
+        "desc": "Cuánto cuesta llenar un tanque de 35, 45, 55 o 70 litros con Regular, Premium o diésel, calculado con el precio promedio nacional de hoy.",
+        "h1": "¿Cuánto cuesta <em>llenar</em> el tanque?",
+        "lead": "Una cuenta sencilla: litros por precio. Aquí la tienes ya hecha con el promedio nacional de hoy.",
+        "sections": [
+            ("La cuenta",
+             ["El costo de llenar el tanque es la capacidad en litros multiplicada por el precio por litro. La capacidad de tu auto viene en el manual. Estos son tamaños comunes, con el precio promedio nacional del {date}: Regular {reg_avg}, Premium {prem_avg} y diésel {die_avg} por litro."]),
+            ("Tabla por tamaño de tanque",
+             ["{table}",
+              "Son cifras de un tanque completamente vacío; casi nunca llegas con el tanque en cero, así que lo normal es pagar menos."]),
+            ("Qué cambia el total",
+             ["Cada combustible tiene su propio precio: con un tanque de 45 litros, la Premium cuesta {prem_avg45} y la Regular {reg_avg45} al promedio de hoy. Los precios se mueven de un día a otro, así que esta tabla es una referencia del {date}, no una cifra fija. Si manejas un auto de diésel, usa la columna de diésel; si tu manual pide Premium, la de Premium."]),
+            ("Cómo pagar menos",
+             ["Si cargas Regular al precio más bajo del país ({reg_min} por litro), un tanque de 45 litros costaría {reg_min45}, contra {reg_avg45} al precio promedio. La gasolinera más barata del país puede no quedarte cerca, así que compara las de tu municipio. Mira el <a href=\"{u_regular}\">precio de la Regular</a>, el de la <a href=\"{u_premium}\">Premium</a> y el del <a href=\"{u_diesel}\">diésel</a> para ver el detalle por estado."]),
+        ],
+        "faq": [
+            ("¿Cómo calculo cuánto cuesta llenar mi tanque?",
+             "Multiplica los litros de capacidad de tu tanque por el precio por litro. Por ejemplo, 45 litros de Regular al promedio de hoy ({reg_avg}) cuestan {reg_avg45}."),
+            ("¿Cuál combustible sale más caro por tanque?",
+             "Con los promedios de hoy, un tanque de 45 litros cuesta {reg_avg45} con Regular, {prem_avg45} con Premium y {die_avg45} con diésel. Usa siempre el combustible que indica tu fabricante."),
+            ("¿Dónde veo la capacidad del tanque de mi auto?",
+             "En el manual del propietario o en la ficha técnica del fabricante."),
+            ("¿Por qué pago menos que la tabla?",
+             "Porque la tabla supone un tanque vacío y el precio promedio nacional. Si cargas lo que te falta, o en una gasolinera más barata, pagas menos."),
+        ],
+    },
+}
+GUIDE_ORDER = ["ahorrar", "premium", "precios", "tanque"]
+TANK_SIZES = [35, 45, 55, 70]
+TANK_COLS = ["Tanque", "Regular", "Premium", "Diésel"]
+TANK_ROW = "{l} litros"
+TANK_TABLE_ARIA = "Costo de llenar el tanque por tamaño y combustible"

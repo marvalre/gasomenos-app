@@ -156,6 +156,11 @@ def money(v):
     return f"${v:.2f}"
 
 
+def money_k(v):
+    """Money with thousands separator, for tank totals ($1,066.31)."""
+    return f"${v:,.2f}"
+
+
 def r2(v):
     return round(v + 1e-9, 2)
 
@@ -309,6 +314,12 @@ def fit(templates, limit, **kw):
     return o[: limit - 1].rsplit(" ", 1)[0].rstrip(",:;") + "…"
 
 
+def footer(segs):
+    links = [(C.FOOT_GUIDES, ["guias"])] + [(f"{C.FUEL_NAMES[f]}", ["gasolina", C.FUEL_PAGES[f]["slug"]]) for f in FUELS]
+    return (f'<footer class="wrap sitefoot"><nav aria-label="{C.FOOT_LABEL}">'
+            + "".join(f'<a href="{rel(segs, to)}">{e(t)}</a>' for t, to in links) + "</nav></footer>")
+
+
 def render_page(page, base, date_str):
     up = "../" * len(page.segs)
     canon = f"{base}/{page.url_path()}"
@@ -327,7 +338,7 @@ def render_page(page, base, date_str):
         f'<meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{base}/icon.png">'
         f'<meta name="theme-color" content="#16A34A"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="google-site-verification" content="4Hven0hXmIg3ugmhfgDv0yANQVJO9LT4imRjSr25eqk">'
         f'<link rel="icon" href="{up}icon.png"><link rel="stylesheet" href="{up}assets/site.css">{ld}</head>'
-        f'<body>{ICONS}<main>{page.body}</main><script src="{up}assets/site.js" defer></script></body></html>\n'
+        f'<body>{ICONS}<main>{page.body}</main>{footer(page.segs)}<script src="{up}assets/site.js" defer></script></body></html>\n'
     )
 
 
@@ -383,7 +394,7 @@ def duplicate_hints(stations, fuel):
     return hints
 
 
-def station_rows(stations, fuel, thresholds, segs, show_muni=False):
+def station_rows(stations, fuel, thresholds, segs, show_muni=False, label_key="muni_name"):
     rows = []
     hints = duplicate_hints(stations, fuel)
     for rank, s in enumerate(stations, 1):
@@ -396,7 +407,7 @@ def station_rows(stations, fuel, thresholds, segs, show_muni=False):
             elif tier == stats.EXPENSIVE:
                 cell = f'<span class="above">{cell}</span>'
         name = e(s["name"])
-        bits = ([s["muni_name"]] if show_muni else []) + ([hints[s["id"]]] if s["id"] in hints else [])
+        bits = ([s[label_key]] if show_muni else []) + ([hints[s["id"]]] if s["id"] in hints else [])
         small = f"<small>{e(' · '.join(bits))}</small>" if bits else ""
         link = (f'<a aria-label="{e(C.HOW_TO_GET_ARIA.format(name=s["name"]))}" href="{maps_dir(s["lat"], s["lon"])}">'
                 f'{ROUTE}{C.HOW_TO_GET}</a>')
@@ -408,6 +419,144 @@ def station_rows(stations, fuel, thresholds, segs, show_muni=False):
         row.append(link)
         rows.append(row)
     return rows
+
+
+
+# ------------------------------------------------------------------ fuel and guide pages
+
+def fuel_paths():
+    return {f: ["gasolina", C.FUEL_PAGES[f]["slug"]] for f in FUELS}
+
+
+def guide_paths():
+    return {k: ["guias", C.GUIDES[k]["slug"]] for k in C.GUIDE_ORDER}
+
+
+def fuel_links(segs):
+    return links_grid([(rel(segs, p), C.FUEL_PAGES[f]["label"]) for f, p in fuel_paths().items()])
+
+
+def guide_links(segs):
+    return links_grid([(rel(segs, p), C.GUIDES[k]["short"]) for k, p in guide_paths().items()])
+
+
+def cross_links(segs, with_fuels=True):
+    items = []
+    if with_fuels:
+        items += [(rel(segs, p), f"{C.FUEL_PAGES[f]['label']}") for f, p in fuel_paths().items()]
+    items += [(rel(segs, p), C.GUIDES[k]["short"]) for k, p in guide_paths().items()]
+    return links_grid(items)
+
+
+def build_fuel_pages(base, date, nat_agg, state_agg, state_name, state_slug, ents):
+    pages = []
+    for fuel in FUELS:
+        fp = C.FUEL_PAGES[fuel]
+        segs = fuel_paths()[fuel]
+        fa = nat_agg.fuel[fuel]
+        names_kw = {"art": fp["art"], "Art": fp["Art"], "noun": fp["noun"], "cheap": fp["cheap"]}
+        srows = sorted((state_agg[x].fuel[fuel]["avg"], state_agg[x].fuel[fuel]["min"], x)
+                       for x in ents if fuel in state_agg[x].fuel)
+        trs = [[f'<span>{n:02d}</span>{e(state_name[x][0])}', money(a), money(m),
+                f'<a aria-label="{e(C.SEE_STATE)} {e(state_name[x][0])}" href="{rel(segs, ["gasolina", state_slug[x]])}">{ROUTE}{C.SEE_STATE}</a>']
+               for n, (a, m, x) in enumerate(srows, 1)]
+        top = cheapest(nat_agg.stations, fuel, 10)
+        mn, av = money(fa["min"]), money(fa["avg"])
+        save = r2(fa["avg"]) - r2(fa["min"])
+        faq = [
+            (C.FUEL_FAQ_PRICE_Q.format(**names_kw), C.FUEL_FAQ_PRICE_A.format(avg=av, min=mn, n=fa["n"], noun=fp["noun"])),
+            (C.FUEL_FAQ_STATE_Q.format(**names_kw),
+             C.FUEL_FAQ_STATE_A.format(state=state_name[srows[0][2]][0], low=money(srows[0][0]),
+                                       state_hi=state_name[srows[-1][2]][0], high=money(srows[-1][0]))),
+            (C.FUEL_FAQ_SAVE_Q, C.FUEL_FAQ_SAVE_A["saves" if save >= 0.005 else "none"].format(
+                min=mn, avg=av, diff=money(save), total=f"${round(save * 40):d}")),
+            (C.FAQ_SOURCE_Q, C.FAQ_SOURCE_A),
+        ]
+        crumbs = [(C.NAV_HOME, []), ("Gasolina", ["gasolina"]), (fp["crumb"], segs)]
+        cols = [C.STATION_HEADER, C.PRICE_PER_L.format(fuel=C.FUEL_NAMES[fuel]), C.ROUTE_HEADER]
+        body = (
+            f'<section>{header(segs, False)}<div class="wrap">'
+            f'{breadcrumb(segs, [(l, (s if l != fp["crumb"] else None)) for l, s in crumbs])}'
+            f'<div class="intro"><div><h1>{fp["h1"]}</h1>'
+            f'<p><i class="live" aria-hidden="true"></i>{C.UPDATED.format(date=fmt_date(date))}</p>'
+            f'<p>{e(C.FUEL_SUB.format(n=fa["n"], noun=fp["noun"]))}</p>'
+            f'<strong class="compare">{C.FUEL_COMPARE.format(min=mn, avg=av, **names_kw)}</strong></div>'
+            f'{totem(C.NATIONAL_NAME, [(C.FUEL_NAMES[fuel], fa["min"], fa["avg"])])}</div>'
+            f'<section><h2>{e(C.FUEL_TABLE_H2.format(**names_kw))}</h2>{table(C.FUEL_TABLE_ARIA.format(**names_kw), C.FUEL_TABLE_COLS, trs)}'
+            f'<p class="note">{C.DISCLAIMER}</p></section>'
+            f'<section class="block"><h2>{e(C.FUEL_TOP_H2.format(**names_kw))}</h2>'
+            f'{table(C.FUEL_TOP_ARIA.format(**names_kw), cols, station_rows(top, fuel, None, segs, show_muni=True, label_key="muni_state"))}'
+            f'<p class="note">{C.DISCLAIMER}</p></section>'
+            f'<section class="block"><h2>{C.MUNI_FAQ_H2}</h2>{faq_html(faq)}</section>'
+            f'<section class="block"><h2>{C.FUEL_OTHERS_H2}</h2>{cross_links(segs)}</section>'
+            f'{cta()}</div></section>'
+        )
+        title = fit(fp["title"], C.TITLE_MAX)
+        desc = fit(C.FUEL_DESC, C.DESC_MAX, min=mn, avg=av, **names_kw)
+        pages.append(Page(segs, title, desc, body, [breadcrumb_ld(base, crumbs), faq_ld(faq)]))
+    return pages
+
+
+def build_guide_pages(base, date, nat_agg, n_dropped):
+    pages = []
+    reg, prem, die = (nat_agg.fuel[f] for f in FUELS)
+    save_l = r2(reg["avg"]) - r2(reg["min"])
+    gap = r2(prem["avg"]) - r2(reg["avg"])
+    rows = [[C.TANK_ROW.format(l=l)] + [money_k(nat_agg.fuel[f]["avg"] * l) for f in FUELS] for l in C.TANK_SIZES]
+    kw = {
+        "date": fmt_date(date), "reg_min": money(reg["min"]), "reg_avg": money(reg["avg"]),
+        "prem_avg": money(prem["avg"]), "die_avg": money(die["avg"]),
+        "save_l": money(save_l), "save40": f"${round(save_l * 40):d}",
+        "gap": money(abs(gap)), "gap40": f"${round(abs(gap) * 40):d}",
+        "reg_min45": money_k(reg["min"] * 45), "reg_avg45": money_k(reg["avg"] * 45),
+        "prem_avg45": money_k(prem["avg"] * 45), "die_avg45": money_k(die["avg"] * 45),
+        "n": f"{nat_agg.n:,}", "dropped": n_dropped,
+        "table": table(C.TANK_TABLE_ARIA, C.TANK_COLS, rows),
+    }
+    gp = guide_paths()
+    for key in C.GUIDE_ORDER:
+        g = C.GUIDES[key]
+        segs = gp[key]
+        k = dict(kw)
+        for f, p in fuel_paths().items():
+            k["u_" + f] = rel(segs, p)
+        k["u_nacional"] = rel(segs, ["gasolina"])
+        sections = []
+        for h2, paras in g["sections"]:
+            out = ""
+            for p in paras:
+                out += k["table"] if p == "{table}" else f"<p>{p.format(**k)}</p>"
+            sections.append(f'<section class="block prose"><h2>{e(h2)}</h2>{out}</section>')
+        faq = [(q, a.format(**k)) for q, a in g["faq"]]
+        crumbs = [(C.NAV_HOME, []), (C.GUIDES_CRUMB, ["guias"]), (g["short"], segs)]
+        body = (
+            f'<section>{header(segs, False)}<div class="wrap">'
+            f'{breadcrumb(segs, [(l, (s if l != g["short"] else None)) for l, s in crumbs])}'
+            f'<div class="intro solo"><div><h1>{g["h1"]}</h1>'
+            f'<p><i class="live" aria-hidden="true"></i>{C.UPDATED.format(date=fmt_date(date))}</p>'
+            f'<p>{e(g["lead"])}</p></div></div>'
+            f'<article>{"".join(sections)}</article>'
+            f'<section class="block"><h2>{C.GUIDE_FAQ_H2}</h2>{faq_html(faq)}</section>'
+            f'<section class="block"><h2>{C.GUIDES_CRUMB}</h2>{cross_links(segs, with_fuels=False)}</section>'
+            f'{cta()}</div></section>'
+        )
+        pages.append(Page(segs, fit(g["title"], C.TITLE_MAX), fit([g["desc"]], C.DESC_MAX), body,
+                          [breadcrumb_ld(base, crumbs), faq_ld(faq)]))
+    # index
+    segs = ["guias"]
+    crumbs = [(C.NAV_HOME, []), (C.GUIDES_CRUMB, segs)]
+    items = "".join(
+        f'<a href="{rel(segs, gp[k])}"><span><strong>{e(C.GUIDES[k]["short"])}</strong><small>{e(C.GUIDES[k]["blurb"])}</small></span>{GO}</a>'
+        for k in C.GUIDE_ORDER)
+    body = (
+        f'<section>{header(segs, False)}<div class="wrap">'
+        f'{breadcrumb(segs, [(l, (s if l != C.GUIDES_CRUMB else None)) for l, s in crumbs])}'
+        f'<div class="intro solo"><div><h1>{C.GUIDES_INDEX_H1}</h1><p>{e(C.GUIDES_INDEX_LEAD)}</p></div></div>'
+        f'<section class="block"><div class="links guides">{items}</div></section>{cta()}</div></section>'
+    )
+    pages.append(Page(segs, fit(C.GUIDES_INDEX_TITLE, C.TITLE_MAX), fit([C.GUIDES_INDEX_DESC], C.DESC_MAX), body,
+                      [breadcrumb_ld(base, crumbs)]))
+    return pages
 
 
 # ------------------------------------------------------------------ build
@@ -463,6 +612,7 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
     for i, m in enumerate(bnd.munis):
         for s in by_muni.get(i, ()):
             s["muni_name"] = m["nombre"]
+            s["muni_state"] = f'{m["nombre"]}, {C.STATES[m["cve_ent"]][1]}'
 
     muni_agg = {i: Agg(v) for i, v in by_muni.items()}
     state_stations = defaultdict(list)
@@ -647,9 +797,21 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
         f'<p>{e(C.NAT_SUB.format(n=nat_agg.n))}</p>'
         f'<strong class="compare">{C.NAT_COMPARE.format(min=mn, avg=av)}</strong></div>{totem(C.NATIONAL_NAME, totem_rows(nat_agg))}</div>'
         f'<section><h2>{C.NAT_TABLE_H2}</h2>{table(C.NAT_TABLE_ARIA, C.NAT_TABLE_COLS, trs)}'
-        f'<p class="note">{C.DISCLAIMER}</p></section>{cta()}</div></section>'
+        f'<p class="note">{C.DISCLAIMER}</p></section>'
+        f'<section class="block"><h2>{C.NAT_FUELS_H2}</h2>{fuel_links(segs)}</section>'
+        f'<section class="block"><h2>{C.NAT_GUIDES_H2}</h2>{guide_links(segs)}</section>{cta()}</div></section>'
     )
     pages.append(Page(segs, fit(C.NAT_TITLE, C.TITLE_MAX, min=mn), fit(C.NAT_DESC, C.DESC_MAX, min=mn, avg=av), body, [breadcrumb_ld(base, crumbs)]))
+
+    # ---- fuel pages and guides (slugs must not collide with state slugs)
+    taken = set(state_slug.values())
+    for f in FUELS:
+        if C.FUEL_PAGES[f]["slug"] in taken:
+            raise SystemExit(f"slug collision: {C.FUEL_PAGES[f]['slug']}")
+    n_before = len(pages)
+    pages += build_fuel_pages(base, date, nat_agg, state_agg, state_name, state_slug, ents)
+    pages += build_guide_pages(base, date, nat_agg, dropped_prices)
+    n_extra_pages = len(pages) - n_before
 
     # ---- home: totem = municipio with the lowest average Regular (>= 10 stations with that price)
     cands = [(muni_agg[i].fuel["regular"]["avg"], i) for i in ids
@@ -673,7 +835,9 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
                   f'stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg><h2>{e(t)}</h2><p>{e(x)}</p></div>'
                   for d, (t, x) in zip(BENEFIT_ICONS, C.BENEFITS))
         + f'</div><section class="block" id="estados"><h2>{C.HOME_STATES_H2}</h2>{links_grid(state_links)}'
-        f'<p class="note"><a href="gasolina/">{C.HOME_NATIONAL_LINK}</a></p></section></div></section>'
+        f'<p class="note"><a href="gasolina/">{C.HOME_NATIONAL_LINK}</a></p></section>'
+        f'<section class="block"><h2>{C.HOME_FUELS_H2}</h2>{fuel_links([])}</section>'
+        f'<section class="block"><h2>{C.HOME_GUIDES_H2}</h2>{guide_links([])}</section></div></section>'
     )
     pages.append(Page([], fit(C.HOME_TITLE, C.TITLE_MAX, price=money(nat_agg.fuel["regular"]["min"])),
                       fit(C.HOME_DESC, C.DESC_MAX, price=money(nat_agg.fuel["regular"]["min"])), body, [breadcrumb_ld(base, [(C.NAV_HOME, [])])]))
@@ -717,7 +881,7 @@ def build(places_path, prices_path, out_dir, base, date, boundaries_path):
     muni_sizes = [v for k, v in sizes.items() if k.count("/") == 2]
     summary = {
         "stations_total": total, "stations_priced": priced, "stations_assigned": len(stations), "stations_skipped": skipped,
-        "assigned_inside": inside, "assigned_near": near, "municipio_pages": n_muni_pages, "state_pages": n_state_pages,
+        "assigned_inside": inside, "assigned_near": near, "municipio_pages": n_muni_pages, "state_pages": n_state_pages, "extra_pages": n_extra_pages,
         "pages": len(pages), "site_bytes": total_bytes, "largest_page": big, "avg_muni_page_bytes": sum(muni_sizes) // max(1, len(muni_sizes)),
         "over_20kb": sum(1 for v in sizes.values() if v > 20480),
     }
