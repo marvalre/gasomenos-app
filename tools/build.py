@@ -325,7 +325,7 @@ def render_page(page, base, date_str):
         f'<meta property="og:description" content="{d}"><meta property="og:url" content="{canon}">'
         f'<meta property="og:image" content="{base}/icon.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{t}">'
         f'<meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{base}/icon.png">'
-        f'<meta name="theme-color" content="#16A34A"><meta name="robots" content="index,follow,max-image-preview:large">'
+        f'<meta name="theme-color" content="#16A34A"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="google-site-verification" content="4Hven0hXmIg3ugmhfgDv0yANQVJO9LT4imRjSr25eqk">'
         f'<link rel="icon" href="{up}icon.png"><link rel="stylesheet" href="{up}assets/site.css">{ld}</head>'
         f'<body>{ICONS}<main>{page.body}</main><script src="{up}assets/site.js" defer></script></body></html>\n'
     )
