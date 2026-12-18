@@ -129,6 +129,7 @@ def fixture_files(d):
         places.append(f'<place place_id="{i}"><name>ESTACION {i} S.A. DE C.V.</name><cre_id>x</cre_id>'
                       f'<location><x>{lon}</x><y>{lat}</y></location></place>')
         prices.append(f'<place place_id="{i}"><gas_price type="regular">{22 + i * 0.1:.2f}</gas_price>'
+                      f'<gas_price type="premium">{25 + i * 0.1:.2f}</gas_price>'
                       f'<gas_price type="diesel">{26 + i * 0.1:.2f}</gas_price></place>')
     places.append("</places>"); prices.append("</places>")
     open(os.path.join(d, "places.xml"), "w").write("\n".join(places))
@@ -171,6 +172,166 @@ class EndToEnd(unittest.TestCase):
             for f in ("index.html", "gasolina/index.html", "privacidad.html", "soporte.html", "icon.png",
                       "assets/site.css", "assets/site.js"):
                 self.assertTrue(os.path.exists(os.path.join(out, f)), f)
+
+
+import contextlib  # noqa: E402
+import datetime  # noqa: E402
+import io  # noqa: E402
+import re  # noqa: E402
+
+NEW_PAGES = ["gasolina/regular", "gasolina/premium", "gasolina/diesel", "guias",
+             "guias/como-ahorrar-gasolina", "guias/magna-o-premium",
+             "guias/de-donde-salen-los-precios", "guias/cuanto-cuesta-llenar-el-tanque"]
+GUIDE_DIRS = NEW_PAGES[4:]
+
+
+def read(out, seg):
+    with open(os.path.join(out, seg, "index.html"), encoding="utf-8") as f:
+        return f.read()
+
+
+def check_page(tc, html, label):
+    tc.assertEqual(html.count("<h1>"), 1, label)
+    tc.assertNotIn("\u2014", html, label)
+    tc.assertNotIn("$0.00", html, label)
+    tc.assertIn('rel="canonical"', label and html, label)
+    tc.assertIn('property="og:title"', html, label)
+    tc.assertIn('"@type":"BreadcrumbList"', html, label)
+    tc.assertIn('href="', html)
+    title = re.search(r"<title>(.*?)</title>", html).group(1)
+    desc = re.search(r'name="description" content="(.*?)"', html).group(1)
+    tc.assertLessEqual(len(title), 60, label)
+    tc.assertLessEqual(len(desc), 155, label)
+
+
+class NewPagesFixture(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        d = cls.tmp.name
+        fixture_files(d)
+        cls.out = os.path.join(d, "site")
+        with contextlib.redirect_stdout(io.StringIO()):
+            cls.summary = build.build(os.path.join(d, "places.xml"), os.path.join(d, "prices.xml"), cls.out,
+                                      "https://example.test/base", datetime.date(2026, 12, 14), os.path.join(d, "mun.json"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_count_and_files(self):
+        self.assertEqual(self.summary["extra_pages"], 8)
+        self.assertEqual(self.summary["pages"], 4 + 2 + 1 + 1 + 8)
+        for seg in NEW_PAGES:
+            self.assertTrue(os.path.exists(os.path.join(self.out, seg, "index.html")), seg)
+
+    def test_head_and_rules(self):
+        titles, descs = set(), set()
+        for seg in NEW_PAGES:
+            h = read(self.out, seg)
+            check_page(self, h, seg)
+            self.assertIn(f'<link rel="canonical" href="https://example.test/base/{seg}/">', h)
+            titles.add(re.search(r"<title>(.*?)</title>", h).group(1))
+            descs.add(re.search(r'name="description" content="(.*?)"', h).group(1))
+        self.assertEqual(len(titles), len(NEW_PAGES))
+        self.assertEqual(len(descs), len(NEW_PAGES))
+
+    def test_fuel_page_content(self):
+        h = read(self.out, "gasolina/premium")
+        self.assertIn("Precio de la gasolina Premium hoy en México", h)
+        self.assertIn('"@type":"FAQPage"', h)
+        self.assertIn("$25.00", h)                       # cheapest premium in the fixture
+        self.assertEqual(h.count("destination="), 10)    # 10 cheapest stations with route links
+        self.assertIn("Alfa, ", h)                       # municipio, state label
+        self.assertEqual(len(re.findall(r'<tr><th scope="row"><span>\d\d</span>', h)), 2 + 10)  # states + top 10
+        d = read(self.out, "gasolina/diesel")
+        self.assertIn("Precio del diésel hoy en México", d)
+
+    def test_guides(self):
+        for seg in GUIDE_DIRS:
+            h = read(self.out, seg)
+            self.assertIn('"@type":"FAQPage"', h)
+            self.assertIn('class="cta"', h)
+        t = read(self.out, "guias/cuanto-cuesta-llenar-el-tanque")
+        for litres in ("35 litros", "45 litros", "55 litros", "70 litros"):
+            self.assertIn(litres, t)
+        # 35 L x average Regular of the fixture (19 priced stations, 22.0 + 0.1 * i, i = 0..19 minus the skipped one)
+        self.assertEqual(len(re.findall(r"<tr>", t)), 5)
+        idx = read(self.out, "guias")
+        for seg in GUIDE_DIRS:
+            self.assertIn(f'href="../{seg}/"', idx)
+
+    def test_links_and_sitemap(self):
+        home, nat = read(self.out, ""), read(self.out, "gasolina")
+        for seg in NEW_PAGES[:3] + GUIDE_DIRS:
+            self.assertIn(f'href="{seg}/"', home)
+            self.assertIn(f'href="../{seg}/"', nat)
+        sm = open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read()
+        for seg in NEW_PAGES:
+            self.assertIn(f"<loc>https://example.test/base/{seg}/</loc>", sm)
+        # footer link to the guides on every generated page
+        for seg in ("", "gasolina", "gasolina/aguascalientes/alfa", "guias/magna-o-premium"):
+            h = read(self.out, seg)
+            self.assertIn("sitefoot", h)
+            self.assertIn("guias/", h.split("sitefoot")[1])
+
+    def test_slug_collision_guard(self):
+        import copy_es
+        slugs = {copy_es.FUEL_PAGES[f]["slug"] for f in copy_es.FUEL_ORDER}
+        states = {names.slugify(v[0]) for v in copy_es.STATES.values()}
+        self.assertFalse(slugs & states)
+        self.assertNotIn("guias", states)
+
+
+CACHE = os.path.join(ROOT, ".cache")
+HAVE_CACHE = os.path.exists(os.path.join(CACHE, "places.xml")) and os.path.exists(os.path.join(CACHE, "prices.xml"))
+
+
+@unittest.skipUnless(HAVE_CACHE, "needs .cache/places.xml and prices.xml")
+class RealData(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = os.path.join(cls.tmp.name, "site")
+        with contextlib.redirect_stdout(io.StringIO()):
+            cls.summary = build.build(os.path.join(CACHE, "places.xml"), os.path.join(CACHE, "prices.xml"), cls.out,
+                                      "https://example.test/base", datetime.date(2026, 12, 14),
+                                      os.path.join(ROOT, "data/municipios.json"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_all_pages_rules(self):
+        titles, descs, n = {}, {}, 0
+        for dp, _, fns in os.walk(self.out):
+            if "index.html" not in fns:
+                continue
+            with open(os.path.join(dp, "index.html"), encoding="utf-8") as fh:
+                h = fh.read()
+            n += 1
+            check_page(self, h, dp)
+            t = re.search(r"<title>(.*?)</title>", h).group(1)
+            d = re.search(r'name="description" content="(.*?)"', h).group(1)
+            self.assertNotIn(t, titles, dp)
+            self.assertNotIn(d, descs, dp)
+            titles[t], descs[d] = dp, dp
+        self.assertEqual(n, self.summary["pages"])
+        self.assertEqual(self.summary["extra_pages"], 8)
+
+    def test_fuel_pages(self):
+        for f in ("regular", "premium", "diesel"):
+            h = read(self.out, f"gasolina/{f}")
+            self.assertEqual(len(re.findall(r'<tr><th scope="row"><span>\d\d</span>', h)), 32 + 10)
+            self.assertEqual(h.count("destination="), 10)
+            self.assertEqual(len(re.findall(r'<details>', h)), 4)
+
+    def test_guide_word_counts(self):
+        for seg in GUIDE_DIRS:
+            h = read(self.out, seg)
+            body = re.search(r"<article>(.*)</article>", h, re.S).group(1) + "".join(re.findall(r"<details>.*?</details>", h, re.S))
+            words = len(re.sub(r"<[^>]+>", " ", body).split())
+            self.assertTrue(300 <= words <= 600, f"{seg}: {words} words")
 
 
 if __name__ == "__main__":
